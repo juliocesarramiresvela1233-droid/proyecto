@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Visión Technology</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --azul: #1a3a5c;
+      --azul-medio: #1e4d78;
+      --naranja: #e87722;
+      --naranja-claro: #f59842;
+      --gris-oscuro: #0d1b2a;
+      --gris-medio: #152030;
+      --blanco: #f0f4f8;
+      --texto-suave: #a8c0d6;
+      --borde: rgba(232,119,34,0.25);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--gris-oscuro);
+      color: var(--blanco);
+      font-family: 'Exo 2', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* FONDO ANIMADO */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 15% 30%, rgba(30,77,120,0.25) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 70%, rgba(232,119,34,0.12) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* GRID LINES */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(232,119,34,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(232,119,34,0.04) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* BOTÓN PROYECTO */
+    .btn-proyecto {
+      position: fixed;
+      top: 24px;
+      right: 28px;
+      z-index: 999;
+      background: linear-gradient(135deg, var(--naranja), var(--naranja-claro));
+      color: #fff;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 12px 26px;
+      border: none;
+      cursor: pointer;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(232,119,34,0.4);
+    }
+    .btn-proyecto:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(232,119,34,0.6);
+    }
+
+    /* HEADER */
+    header {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 36px 60px 30px;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .logo-wrapper img {
+      width: 90px;
+      height: 90px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 16px rgba(232,119,34,0.5));
+      animation: pulso 3s ease-in-out infinite;
+    }
+    @keyframes pulso {
+      0%, 100% { filter: drop-shadow(0 0 12px rgba(232,119,34,0.4)); }
+      50%       { filter: drop-shadow(0 0 24px rgba(232,119,34,0.8)); }
+    }
+
+    .header-text h1 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 2.6rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      line-height: 1;
+      background: linear-gradient(90deg, #fff 30%, var(--naranja-claro));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .header-text .tagline {
+      font-size: 0.85rem;
+      color: var(--texto-suave);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* MAIN */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 50px 40px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    /* SECCIÓN CARD */
+    .card {
+      background: linear-gradient(135deg, rgba(21,32,48,0.9), rgba(13,27,42,0.95));
+      border: 1px solid var(--borde);
+      border-left: 4px solid var(--naranja);
+      padding: 36px 40px;
+      position: relative;
+      overflow: hidden;
+      animation: slideIn 0.6s ease both;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 120px; height: 120px;
+      background: radial-gradient(circle, rgba(232,119,34,0.08), transparent 70%);
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-20px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    .card:nth-child(1) { animation-delay: 0.1s; }
+    .card:nth-child(2) { animation-delay: 0.2s; }
+    .card:nth-child(3) { animation-delay: 0.3s; }
+    .card:nth-child(4) { animation-delay: 0.4s; }
+    .card:nth-child(5) { animation-delay: 0.5s; }
+    .card:nth-child(6) { animation-delay: 0.6s; }
+    .card:nth-child(7) { animation-delay: 0.7s; }
+
+    .section-num {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      color: var(--naranja);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .card h2 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 18px;
+      position: relative;
+    }
+    .card h2::after {
+      content: '';
+      display: block;
+      width: 50px;
+      height: 2px;
+      background: var(--naranja);
+      margin-top: 8px;
+    }
+
+    .card p {
+      color: var(--texto-suave);
+      font-size: 0.97rem;
+      line-height: 1.8;
+    }
+
+    /* LISTA DE OBJETIVOS */
+    .obj-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .obj-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: var(--texto-suave);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    .obj-list li::before {
+      content: '▸';
+      color: var(--naranja);
+      font-size: 1.1rem;
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+
+    /* TABLA */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    thead tr {
+      background: rgba(232,119,34,0.15);
+    }
+    thead th {
+      padding: 12px 16px;
+      text-align: left;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--naranja-claro);
+      border-bottom: 1px solid var(--borde);
+    }
+    tbody tr {
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      transition: background 0.2s;
+    }
+    tbody tr:hover {
+      background: rgba(232,119,34,0.06);
+    }
+    tbody td {
+      padding: 12px 16px;
+      color: var(--texto-suave);
+      vertical-align: top;
+    }
+    tbody td:first-child {
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      font-size: 0.75rem;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-radius: 2px;
+    }
+    .badge-obligatorio {
+      background: rgba(232,119,34,0.2);
+      color: var(--naranja-claro);
+      border: 1px solid rgba(232,119,34,0.4);
+    }
+    .badge-importante {
+      background: rgba(30,77,120,0.4);
+      color: #7bbfef;
+      border: 1px solid rgba(30,77,120,0.6);
+    }
+
+    /* SUBSECCIÓN */
+    .sub-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--naranja);
+      margin: 28px 0 14px;
+    }
+
+    /* EQUIPO */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .team-card {
+      background: rgba(30,77,120,0.15);
+      border: 1px solid rgba(30,77,120,0.4);
+      padding: 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .team-card:hover {
+      border-color: var(--naranja);
+      transform: translateY(-4px);
+    }
+    .team-avatar {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--azul-medio), var(--naranja));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 0 auto 12px;
+    }
+    .team-name {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .team-roles {
+      font-size: 0.8rem;
+      color: var(--texto-suave);
+      line-height: 1.5;
+    }
+
+    /* SPRINT TIMELINE */
+    .timeline {
+      position: relative;
+      padding-left: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--naranja), rgba(232,119,34,0.1));
+    }
+    .tl-item {
+      position: relative;
+      padding: 0 0 28px 20px;
+    }
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -23px; top: 5px;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--naranja);
+      box-shadow: 0 0 8px rgba(232,119,34,0.6);
+    }
+    .tl-label {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--naranja);
+      margin-bottom: 3px;
+    }
+    .tl-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .tl-desc {
+      font-size: 0.88rem;
+      color: var(--texto-suave);
+      line-height: 1.6;
+    }
+    .tl-output {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: #7bbfef;
+      background: rgba(30,77,120,0.2);
+      border: 1px solid rgba(30,77,120,0.4);
+      padding: 2px 10px;
+    }
+
+    /* FOOTER */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 24px;
+      border-top: 1px solid var(--borde);
+      font-size: 0.8rem;
+      color: rgba(168,192,214,0.5);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* CUESTIONARIO */
+    .q-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      counter-reset: q-counter;
+    }
+    .q-list li {
+      counter-increment: q-counter;
+      display: flex;
+      gap: 14px;
+      color: var(--texto-suave);
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+    .q-list li::before {
+      content: counter(q-counter, decimal-leading-zero);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--naranja);
+      flex-shrink: 0;
+      min-width: 26px;
+    }
+
+  </style>
+</head>
+<body>
+  <!-- BOTÓN PROYECTO -->
+  <a href="index.html" class="btn-proyecto">▶ Proyecto</a>
+
+  <button id="btnVoz" class="btn-proyecto" style="right: 200px;">
+    🔊 Activar voz
+  </button>
+ <!-- HEADER -->
+<header>
+<div class="logo-wrapper">
+  <img alt="Logo Visión Technology" src="a-removebg-preview.png" >
+</div>
+
+  <div class="header-text">
+    <h1>Visión Tec code </h1>
+    <p class="tagline">empresa dedicada a la inovacion y avance hacia al futuro </p>
+  </div>
+</header>
+
+  <main>
+
+    <div class="card">
+  
+      <h2>quienes somos </h2>
+      <p>somos una empresa que se dedica a Digitalizar ideas, modernizamos empresasa con la mejor tegnologia disponible </p>
+    </div>
+
+    <div class="card">
+   
+      <h2>Objetivo de la empresa</h2>
+      <p>Visión Tec code es desarrollar soluciones tecnológicas innovadoras que permitan modernizar y optimizar los procesos de trabajo de empresas e instituciones, mediante el uso de software eficiente, herramientas digitales y sistemas automatizados que faciliten la administración, mejoren la organización de la información y aumenten la productividad. La empresa busca impulsar la transformación digital de los negocios, ofreciendo soluciones accesibles, funcionales y adaptadas a las necesidades de cada cliente, contribuyendo así al crecimiento, la seguridad y la eficiencia en sus actividades diarias.</p>
+    </div>
+
+    <div class="card">
+      <div class="section-num">Valores</div>
+      <ul class="obj-list">
+        <li>Responsabilidad: Cumplimos nuestros compromisos con seriedad, calidad y dedicación en cada proyecto.</li>
+        <li>Trabajo en equipo: Fomentamos la colaboración y la comunicación para alcanzar mejores resultados.</li>
+        <li>Calidad: Buscamos ofrecer productos y servicios tecnológicos confiables, funcionales y eficientes</li>
+        <li>Respeto: Valoramos a nuestros clientes, compañeros y usuarios, manteniendo siempre una convivencia profesional.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Servicios</h2>
+      <ul class="obj-list">
+        <li>Desarrollo de software</li>
+        <li>Diseño de sistemas</li>
+        <li>Bases de datos</li>
+        <li>Soporte técnico</li>
+        <li>telecomunicacion</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Anexos</h2>
+      <div class="sub-title">Trabajadores destacados</div>
+      <p style="font-family:'Rajdhani',sans-serif; font-size:1.4rem; font-weight:700; color:var(--naranja-claro); letter-spacing:3px;">VISIÓN TECH CODE </p>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar">JC</div>
+          <div class="team-name">Julio César</div>
+          <div class="team-roles">Programador · Diseñador · Tester</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">SA</div>
+          <div class="team-name">Santiago</div>
+          <div class="team-roles">Programador · Tester · Analista de Datos</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">SB</div>
+          <div class="team-name">Sebastián</div>
+          <div class="team-roles">Analista · Programador · Tester · Administrador</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">NU</div>
+          <div class="team-name">Nubia</div>
+          <div class="team-roles">programadora · Tester · Diseñadora </div>
+        </div>
+      </div>
+      
+
+    <!-- SPRINT / BACKLOG -->
+    <div class="card">
+      <div class="section-num">Plan de Desarrollo — Metodología Ágil</div>
+      <h2>Sprint Backlog</h2>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-label">Inicio del Proyecto</div>
+          <div class="tl-title">Identificación de la problemática</div>
+          <div class="tl-desc">Se identifica el registro manual en papel y se define la idea del software de escritorio para registrar la entrada de alumnos mediante QR o credencial.</div>
+          <span class="tl-output">✓ Problemática, objetivo y alcance definidos</span>
+        </div>
+        <div class="tl-item">
+          <div class="tl-label">Product Backlog</div>
+          <div class="tl-title">Lista de funcionalidades</div>
+          <div class="tl-desc">Se documenta todo lo que debe tener el sistema: registro de alumnos, escaneo de QR, guardado de fecha y hora, consulta de registros y reportes básicos.</div>
+          <span class="tl-output">✓ Lista de funciones ordenada por importancia</span>
+        </div>
+        <div class="tl-item">
+          <div class="tl-label">Sprint Planning</div>
+          <div class="tl-title">Planeación del trabajo</div>
+          <div class="tl-desc">El equipo decide qué actividades se realizarán primero y divide el trabajo en sprints o etapas cortas de desarrollo.</div>
+          <span class="tl-output">✓ Plan de trabajo por sprint</span>
+        </div>
+        <div class="tl-item">
+          <div class="tl-label">Sprint 1</div>
+          <div class="tl-title">Diseño del sistema</div>
+          <div class="tl-desc">Se diseña la estructura del software, la base de datos y las pantallas principales del sistema.</div>
+          <span class="tl-output">✓ Diseño inicial y base de datos</span>
+        </div>
+        <div class="tl-item">
+          <div class="tl-label">Sprint 2</div>
+          <div class="tl-title">Registro de alumnos</div>
+          <div class="tl-desc">Se desarrolla el módulo para almacenar datos básicos del alumno: nombre completo, matrícula y grupo.</div>
+          <span class="tl-output">✓ Módulo de alumnos funcional</span>
+        </div>
+        <div class="tl-item">
+          <div class="tl-label">Sprint 3</div>
+          <div class="tl-title">Registro de entrada</div>
+          <div class="tl-desc">Se implementa la función principal: registrar la entrada del alumno mediante QR o credencial, guardando fecha y hora de ingreso.</div>
+          <span class="tl-output">✓ Registro digital de entrada funcionando</span>
+        </div>
+        <div class="tl-item">
+          <div class="tl-label">Sprint 4</div>
+          <div class="tl-title">Consultas y reportes</div>
+          <div class="tl-desc">Se desarrolla la consulta de registros por fecha, alumno, matrícula o grupo, además de reportes básicos.</div>
+          <span class="tl-output">✓ Módulo de consultas y reportes terminado</span>
+        </div>
+        <div class="tl-item">
+          <div class="tl-label">Sprint Review</div>
+          <div class="tl-title">Revisión del avance</div>
+          <div class="tl-desc">Se revisa el sistema para comprobar que las funciones cumplan con lo planeado.</div>
+          <span class="tl-output">✓ Validación del prototipo</span>
+        </div>
+        <div class="tl-item">
+          <div class="tl-label">Sprint Retrospective</div>
+          <div class="tl-title">Análisis y mejoras</div>
+          <div class="tl-desc">Se analiza qué salió bien, qué falló y qué se puede mejorar en el desarrollo.</div>
+          <span class="tl-output">✓ Correcciones implementadas</span>
+        </div>
+        <div class="tl-item">
+          <div class="tl-label">Entrega Final</div>
+          <div class="tl-title">Prototipo funcional listo</div>
+          <div class="tl-desc">Se realizan pruebas finales y se entrega el prototipo funcional del software de escritorio.</div>
+          <span class="tl-output">✓ Sistema listo para presentación</span>
+        </div>
+      </div>
+    </div>
+
+
+  </main>
+
+  <footer>
+    &copy; 2025 Visión Technology — Todos los derechos reservados
+  </footer>
+  <script>
+    let ultimaLectura = "";
+
+    document.addEventListener("mouseover", function (e) {
+
+      let texto = e.target.innerText;
+
+      if (texto && texto !== ultimaLectura && texto.length < 200) {
+
+        speechSynthesis.cancel();
+
+        let voz = new SpeechSynthesisUtterance(texto);
+        voz.lang = "es-MX";
+        voz.rate = 1;
+        voz.pitch = 1;
+
+        speechSynthesis.speak(voz);
+
+        ultimaLectura = texto;
+      }
+    });
+
+  </script>
+</body>
+</html>
